@@ -16,7 +16,7 @@ buggy_plant = ss(A, B, C, D); %identifying the defined matrices as a single cont
 
 q_v = 1; 
 q_a = 1;
-q_z = 1;
+q_z = 11000;
 Q = diag([q_v, q_a, q_z]);
 R = 1;
 
@@ -25,7 +25,6 @@ kv = K(1);
 ka = K(2);
 ki = -K(3);
 
-step(buggy_plant)
 
 
 

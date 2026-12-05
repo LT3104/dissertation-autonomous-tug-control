@@ -14,11 +14,17 @@ D = 0;
 
 buggy_plant = ss(A, B, C, D); %identifying the defined matrices as a single continous-time physical system
 
-q_v = 
-q_a =
-q_z =
+q_v = 4000; 
+q_a = 1;
+q_z = 1;
 Q = diag([q_v, q_a, q_z]);
-R = 2;
+R = 1;
+
+[K,~,poles_cl] = lqi(buggy_plant, Q, R);
+kv = K(1);
+ka = K(2);
+ki = -K(3);
+
 
 
 
