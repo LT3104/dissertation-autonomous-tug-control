@@ -45,23 +45,12 @@ for i = 1:length(m_sweep)
 
 end
 
-p_kv = polyfit(m_sweep, kv_vec, 2);
+p_kv = polyfit(m_sweep, kv_vec, 2); %finds best fit 2nd order polynomial that goes through all data points
 p_ka = polyfit(m_sweep, ka_vec, 2);
 p_ki = polyfit(m_sweep, ki_vec, 2);
 
-kv_fit = polyval(p_kv, m_sweep);
-ka_fit = polyval(p_ka, m_sweep);
-ki_fit = polyval(p_ki, m_sweep);
-
-fprintf('Max error -> kv: %.3f%% | ka: %.3f%% | ki: %.3f%%\n', ...
-    max(abs(kv_fit - kv_vec) ./ abs(kv_vec)) * 100, ...
-    max(abs(ka_fit - ka_vec) ./ abs(ka_vec)) * 100, ...
-    max(abs(ki_fit - ki_vec) ./ abs(ki_vec)) * 100);
-
-figure('Name', 'LQI Gain Curve Fits');
-subplot(3,1,1); plot(m_sweep, kv_vec, 'o', m_sweep, kv_fit, '-'); grid on; ylabel('k_v'); title('Exact Discrete LQI Gains vs. Polynomial Fit');
-subplot(3,1,2); plot(m_sweep, ka_vec, 'o', m_sweep, ka_fit, '-'); grid on; ylabel('k_a');
-subplot(3,1,3); plot(m_sweep, ki_vec, 'o', m_sweep, ki_fit, '-'); grid on; ylabel('k_i'); xlabel('Trailer Mass m (kg)');
+fprintf('Max pole magnitude: %.4f (must be < 1.0)\n', max(max_eig));
+fprintf('Damping ratio range: %.4f to %.4f\n', min(zeta_min), max(zeta_min));
 
 
 
